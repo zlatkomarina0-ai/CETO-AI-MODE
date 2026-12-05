@@ -24,3 +24,9 @@ These are subordinate specialist functions under one CETO brain, not separate br
 CETO defines 10 categories × 5 levels × 1,000 firms per level = 50,000 logical firms. Each firm has 100 model slots, giving 5,000,000 planned model slots. Duplicate model placements are permitted; repeated slots do not create unique models or additional provider capacity. Every firm has equal weight 0.002, summing to 100 across the 50,000 firms. The two Code AI Agent categories remain separate because both were present in the requested specification.
 
 The registry is generated lazily. It exposes summaries and one firm record on demand rather than materializing five million objects. No external providers are connected, and the zero-cost / no-network policy remains in force.
+
+
+## Model candidate catalog
+`src/model-catalog.mjs` stores a curated candidate list with publisher, family, stated license notes, purpose, and access classification. The selection function assigns exactly 100 deterministic candidate positions for a given firm, allowing repeats. It generates only the requested firm's 100 positions, rather than materializing five million objects. This is a planning catalog, not a live provider inventory: `verifiedForLiveUse` is false, no provider is connected, and a hosted API is never presumed free. Verify the exact model release, license, hardware fit, and API pricing before any integration. The selection code performs no network calls.
+
+Endpoints: `GET /api/model-catalog` and `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber/models`.

@@ -26,6 +26,11 @@ CETO defines 10 categories × 5 levels × 1,000 firms per level = 50,000 logical
 The registry is generated lazily. It exposes summaries and one firm record on demand rather than materializing five million objects. No external providers are connected, and the zero-cost / no-network policy remains in force.
 
 
+## Five levels and tool access
+The five levels represent progressively broader tool sets and workflow complexity, not five different agent types. AI Agent and AI Code Agent are distinct types and can appear at any level with different domain-specific tools. Level 1 is basic execution; Level 2 adds multi-step analysis; Level 3 adds specialist tools and sandbox-only testing; Level 4 adds coordination and independent verification; Level 5 adds cross-level orchestration. No level can finalize a decision. These are planned capability profiles; tool installation and sandbox enforcement must be verified before enabling them. Network and provider calls remain disabled.
+
+See `docs/LEVELS-AND-TOOLS.md`; profiles are exposed through `GET /api/levels` and `GET /api/levels/:levelNumber`.
+
 ## Model candidate catalog
 `src/model-catalog.mjs` stores a curated candidate list with publisher, family, stated license notes, purpose, and access classification. The selection function assigns exactly 100 deterministic candidate positions for a given firm, allowing repeats. It generates only the requested firm's 100 positions, rather than materializing five million objects. This is a planning catalog, not a live provider inventory: `verifiedForLiveUse` is false, no provider is connected, and a hosted API is never presumed free. Verify the exact model release, license, hardware fit, and API pricing before any integration. The selection code performs no network calls.
 

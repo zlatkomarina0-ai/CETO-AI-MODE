@@ -1,4 +1,5 @@
 import { getNeuronNetworkSummary, activateNeuronNetwork } from "./neuron-network.mjs";
+import { getFirmNetworkSummary } from "./firm-network.mjs";
 /** CETO AI MODE: deterministic local coordinator; no provider/network calls. */
 export const CONFIG = Object.freeze({
   logicalNeurons: 10_000,
@@ -25,6 +26,7 @@ export function getStatus(state) {
   return {
     ok: true, system: CONFIG.finalAuthority,
     logicalNeurons: CONFIG.logicalNeurons, neuronNetwork: getNeuronNetworkSummary(),
+    firmNetwork: getFirmNetworkSummary(),
     activeExternalAgents: 0, outboundEnabled: CONFIG.outboundEnabled,
     providerCallsEnabled: CONFIG.providerCallsEnabled, costCeiling: CONFIG.costCeiling,
     finalAuthority: CONFIG.finalAuthority,
@@ -35,6 +37,7 @@ export function getIntegrationStatus() {
   return {
     externalCallMade: false,
     neuronNetwork: getNeuronNetworkSummary(),
+    firmNetwork: getFirmNetworkSummary(),
     policy: { outboundEnabled: false, providerCallsEnabled: false, costCeiling: 0 },
     components: [
       { name: "CETO AI MODE", status: "local-active", connected: true, finalAuthority: true },

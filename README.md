@@ -22,7 +22,9 @@ CETO is one unified local brain with a deterministic graph simulation of **10,00
 
 CETO defines 10 logical categories, each with 5 levels and 1,000 logical firms per level: 50,000 firms total. Each firm has 100 planned model slots, for 5,000,000 slots. Duplicate model selections are allowed, so slots do not imply 5,000,000 unique models. Each firm carries a vote weight of 0.002, giving a total weight of 100 across 50,000 firms. The two Code AI Agent categories are kept separate because both were specified in the design.
 
-This registry is generated as metadata and individual firm records on demand; it does not allocate five million model objects or claim provider integrations. Model selection and live connections remain unconfigured, and all external calls stay disabled by default.
+This registry is generated as metadata and individual firm records on demand; it does not allocate five million model objects or claim provider integrations. A curated model-candidate catalog is now included, and the API can deterministically assign 100 candidate slots to a logical firm with duplicates allowed. These are candidate assignments only: no model is connected or executed, and no hosted API is assumed free. Model licenses, current availability, hardware requirements, and provider prices must be checked before live integration. All external calls stay disabled by default.
+
+API: `GET /api/firm-network`, `GET /api/model-catalog`, `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber`, and `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber/models`.
 
 ## Run locally
 Requires Node.js 22 or later.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CETO AI MODE</title>
+<style>
+:root{color-scheme:dark;--bg:#07152f;--panel:#0d2145;--gold:#e7c45a;--line:#2b4168;--muted:#a9b6cf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#112b55,var(--bg) 62%);color:#f4f6fb;font:16px system-ui,sans-serif;min-height:100vh}
+header,main{max-width:1080px;margin:auto;padding:22px}header{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.logo{font-size:34px;font-weight:900;letter-spacing:2px;color:var(--gold);border:2px solid var(--gold);border-radius:14px;padding:7px 12px}
+h1{margin:0;color:var(--gold);font-size:clamp(24px,5vw,38px)}p{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:linear-gradient(150deg,#10264b,#091a36);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:18px;margin:0 0 8px;color:var(--gold)}.value{font-size:26px;font-weight:800}
+button,input,textarea{font:inherit;border-radius:9px;border:1px solid var(--line);padding:11px;background:#07152f;color:#fff;width:100%}
+button{background:var(--gold);color:#101a2d;font-weight:800;cursor:pointer;margin-top:8px}
+label{display:block;margin:12px 0 6px;color:var(--muted)}.status{padding:12px;background:#07152f;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--muted)}.gold{color:var(--gold)}
+</style></head>
+<body>
+<header><div class="logo">CETO</div><div><h1>CETO AI MODE</h1><p>Централен мозок · PLUTON CODE · Локална контрола</p></div></header>
+<main>
+<div class="grid">
+<section class="card"><h2>Логички капацитет</h2><div class="value">500.000</div><p>10.000 логички фирми × 50 планирани слотови. Не се активни агенти.</p></section>
+<section class="card"><h2>PLUTON CODE</h2><div class="value gold">ACTIVE · LOCAL</div><p>Локални правила и audit. Надворешните повици се блокирани.</p></section>
+<section class="card"><h2>Трошочен лимит</h2><div class="value">0</div><p>Нема платени резервни провајдери или API повици.</p></section>
+</div>
+<section class="card"><h2>Централен мозок — задача</h2>
+<label for="title">Наслов на задачата</label><input id="title" maxlength="300" placeholder="Внеси задача за CETO AI MODE">
+<label for="description">Опис</label><textarea id="description" rows="3" maxlength="5000" placeholder="Дополнителни детали (по избор)"></textarea>
+<button id="create">Креирај задача</button><button id="coordinate">Изврши локална координација</button><button id="refresh">Освежи статус</button>
+<p class="small">Координацијата користи локални правила, не повикува вистински AI модел и не донесува конечна одлука наместо централниот мозок.</p></section>
+<div class="grid"><section class="card"><h2>Интеграции</h2><div id="integrations" class="status">Се проверува…</div></section><section class="card"><h2>Задачи</h2><div id="tasks" class="status">Се вчитува…</div></section><section class="card"><h2>Системски статус</h2><div id="status" class="status">Се вчитува…</div></section></div>
+</main>
+<script>
+let latestTaskId=null;
+async function api(path,options={}){const r=await fetch(path,{...options,headers:{"content-type":"application/json",...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||"API error");return d}
+async function refresh(){try{const [status,tasks,integrations]=await Promise.all([api("/api/status"),api("/api/tasks"),api("/api/integrations")]);document.querySelector("#status").textContent=JSON.stringify(status,null,2);document.querySelector("#tasks").textContent=JSON.stringify(tasks,null,2);document.querySelector("#integrations").textContent=JSON.stringify(integrations,null,2)}catch(e){document.querySelector("#status").textContent="Серверот не е достапен. Стартувај npm start и отвори http://127.0.0.1:8787.\n"+e.message}}
+document.querySelector("#create").onclick=async()=>{try{const task=await api("/api/tasks",{method:"POST",body:JSON.stringify({title:document.querySelector("#title").value,description:document.querySelector("#description").value})});latestTaskId=task.id;alert("Креирана задача #"+task.id);await refresh()}catch(e){alert(e.message)}};
+document.querySelector("#coordinate").onclick=async()=>{try{if(!latestTaskId){const tasks=await api("/api/tasks");latestTaskId=tasks.at(-1)?.id}if(!latestTaskId)throw new Error("Прво креирај задача.");const result=await api("/api/tasks/"+latestTaskId+"/coordinate",{method:"POST",body:"{}"});alert("Локалната координација е завршена. Чека конечна одлука од CETO AI MODE.");console.log(result);await refresh()}catch(e){alert(e.message)}};
+document.querySelector("#refresh").onclick=refresh;refresh();
+</script></body></html>

@@ -1,3 +1,5 @@
+import { getFirmNetworkSummary } from "./firm-network.mjs";
+
 /** CETO AI MODE logical architecture registry.
  * These are planned roles/modules, not claims that external agents are running.
  */
@@ -7,6 +9,7 @@ export const BRAIN_MAP = Object.freeze({
   policyGate: "PLUTON CODE",
   operatingMode: "single-unified-local-brain",
   logicalNeurons: 10_000,
+  firmNetwork: getFirmNetworkSummary(),
   trainedNeuralModel: false,
   externalCalls: false,
   costCeiling: 0,
@@ -39,7 +42,9 @@ export const BRAIN_MAP = Object.freeze({
     "No provider or outbound network calls while the policy is disabled.",
     "The 10,000 neurons are a deterministic local graph simulation, not a trained neural model.",
     "AS, JOKER and DAMA names are internal planned specialist functions, not separate final authorities.",
-    "Planned module counts do not imply active agents or connected services."
+    "Planned module counts do not imply active agents or connected services.",
+    "The 50,000 firms and 5,000,000 model slots are logical target capacity; they are not live integrations.",
+    "Each logical firm has a vote weight of 0.002, totaling 100 across 50,000 firms."
   ]
 });
 export function getBrainMap() {

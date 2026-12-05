@@ -9,7 +9,7 @@ CETO AI MODE is the only final decision authority. AL Agent and AL Code Agent ar
 - No API keys in the frontend.
 - No paid fallback.
 
-The 10,000 logical firms and 50 model slots per firm represent 500,000 planned slots, not active providers or running agents. The current local pipeline is deterministic and does not call an AI model.
+CETO is organized as one unified brain with a deterministic local graph of exactly 10,000 logical neurons and 80,000 target directed connections (8 per neuron). Task text activates a sparse subset and spreads signals through two local graph hops. This is a real executable graph simulation, but it is not a trained neural network and does not generate human-level reasoning. It uses no external API and has a zero-cost ceiling. AL Agent and AL Code Agent are internal capabilities of the same brain, not independent main brains.
 
 ## Planned brain modules
 The local brain map is exposed at `GET /api/brain-map` and shown in the control center. It registers:
@@ -17,4 +17,4 @@ The local brain map is exposed at `GET /api/brain-map` and shown in the control 
 - **JOKER 1, JOKER 2, JOKER 3, JOKER 4**
 - **PIKOVA DAMA, TREFOVA DAMA, KARIRANA DAMA, HERCOVA DAMA**
 
-These are named architectural modules with `planned` status. They are not currently connected agents. They cannot make final decisions; CETO retains final authority. PLUTON CODE is the local policy gate.
+These are subordinate specialist functions under one CETO brain, not separate brains or final authorities. Their named modules remain planned; CETO retains final authority. PLUTON CODE is the local policy gate.

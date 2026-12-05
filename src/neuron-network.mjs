@@ -75,7 +75,7 @@ export function activateNeuronNetwork(textInput, { topK = 12 } = {}) {
       if (score > (candidates.get(edge.to) ?? 0)) candidates.set(edge.to, score);
     }
   }
-  for (const [id, value] of candidates) {
+  for (const [id, value] of [...candidates.entries()]) {
     if (value < 0.2) continue;
     for (const edge of linksFor(id)) {
       const score = value * edge.weight * 0.35;

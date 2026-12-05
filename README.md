@@ -18,6 +18,12 @@ A separate, local-first control center for the CETO AI MODE architecture.
 
 CETO is one unified local brain with a deterministic graph simulation of **10,000 logical neurons** and approximately 80,000 target directed connections. The neurons are computational units in the graph, not 10,000 separate AI agents and not a trained neural model. AL Agent and AL Code Agent are internal capabilities of this same brain. AS, JOKER and DAMA are subordinate specialist functions, never separate final authorities.
 
+## Firm and model-slot architecture
+
+CETO defines 10 logical categories, each with 5 levels and 1,000 logical firms per level: 50,000 firms total. Each firm has 100 planned model slots, for 5,000,000 slots. Duplicate model selections are allowed, so slots do not imply 5,000,000 unique models. Each firm carries a vote weight of 0.002, giving a total weight of 100 across 50,000 firms. The two Code AI Agent categories are kept separate because both were specified in the design.
+
+This registry is generated as metadata and individual firm records on demand; it does not allocate five million model objects or claim provider integrations. Model selection and live connections remain unconfigured, and all external calls stay disabled by default.
+
 ## Run locally
 Requires Node.js 22 or later.
 

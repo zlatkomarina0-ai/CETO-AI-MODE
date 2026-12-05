@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CONFIG, createBrainState, createTask, assignTask, addFinding, finalizeTask, coordinateTask, getIntegrationStatus, validatePlutonGuards } from "../src/core.mjs";
 
-test("logical capacity is planned, not active", () => { assert.equal(CONFIG.logicalFirms * CONFIG.slotsPerFirm, 500000); });
+test("CETO uses one 10,000-neuron local brain", () => { assert.equal(CONFIG.logicalNeurons, 10000); });
 test("PLUTON blocks provider calls at zero cost", () => { assert.deepEqual(validatePlutonGuards(), { passed:true, outboundBlocked:true, providerCallsBlocked:true, zeroCostCeiling:true, externalCallMade:false }); });
 test("empty task title is rejected", () => { assert.throws(() => createTask(createBrainState(), { title:" " }), /title is required/i); });
 test("unknown role is rejected", () => { const s=createBrainState(); const t=createTask(s,{title:"test"}); assert.throws(()=>assignTask(s,t.id,"Paid Provider"),/allowlist/i); });

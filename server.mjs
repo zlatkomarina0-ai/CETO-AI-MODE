@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createBrainState, getStatus, getIntegrationStatus, validatePlutonGuards, createTask, assignTask, addFinding, finalizeTask, coordinateTask, exportAudit } from "./src/core.mjs";
 import { getBrainMap } from "./src/brain-map.mjs";
 import { getFirmNetworkSummary, getFirmRecord } from "./src/firm-network.mjs";
+import { getModelCatalogSummary, MODEL_CATALOG, selectModelSlotsForFirm } from "./src/model-catalog.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(root, "data");
@@ -38,8 +39,11 @@ const server = createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/api/status") return send(res, 200, getStatus(state));
     if (req.method === "GET" && url.pathname === "/api/brain-map") return send(res, 200, getBrainMap());
     if (req.method === "GET" && url.pathname === "/api/firm-network") return send(res, 200, getFirmNetworkSummary());
+    if (req.method === "GET" && url.pathname === "/api/model-catalog") return send(res, 200, { ...getModelCatalogSummary(), models: MODEL_CATALOG });
     const firmRoute = url.pathname.match(/^\/api\/firms\/([^/]+)\/levels\/(\d+)\/firms\/(\d+)$/);
     if (req.method === "GET" && firmRoute) return send(res, 200, getFirmRecord(decodeURIComponent(firmRoute[1]), firmRoute[2], firmRoute[3]));
+    const firmModelsRoute = url.pathname.match(/^\/api\/firms\/([^/]+)\/levels\/(\d+)\/firms\/(\d+)\/models$/);
+    if (req.method === "GET" && firmModelsRoute) return send(res, 200, selectModelSlotsForFirm(decodeURIComponent(firmModelsRoute[1]), firmModelsRoute[2], firmModelsRoute[3]));
     if (req.method === "GET" && url.pathname === "/api/integrations") return send(res, 200, getIntegrationStatus());
     if (req.method === "GET" && url.pathname === "/api/pluton/check") return send(res, 200, validatePlutonGuards());
     if (req.method === "GET" && url.pathname === "/api/tasks") return send(res, 200, state.tasks);

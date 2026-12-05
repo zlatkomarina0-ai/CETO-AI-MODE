@@ -5,6 +5,7 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createBrainState, getStatus, getIntegrationStatus, validatePlutonGuards, createTask, assignTask, addFinding, finalizeTask, coordinateTask, exportAudit } from "./src/core.mjs";
 import { getBrainMap } from "./src/brain-map.mjs";
+import { getFirmNetworkSummary, getFirmRecord } from "./src/firm-network.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(root, "data");
@@ -36,6 +37,9 @@ const server = createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/health") return send(res, 200, { ok: true, service: "ceto-ai-mode-local", networkProviders: "disabled", persistence: "local-file" });
     if (req.method === "GET" && url.pathname === "/api/status") return send(res, 200, getStatus(state));
     if (req.method === "GET" && url.pathname === "/api/brain-map") return send(res, 200, getBrainMap());
+    if (req.method === "GET" && url.pathname === "/api/firm-network") return send(res, 200, getFirmNetworkSummary());
+    const firmRoute = url.pathname.match(/^\\/api\\/firms\\/([^/]+)\\/levels\\/(\\d+)\\/firms\\/(\\d+)$/);
+    if (req.method === "GET" && firmRoute) return send(res, 200, getFirmRecord(decodeURIComponent(firmRoute[1]), firmRoute[2], firmRoute[3]));
     if (req.method === "GET" && url.pathname === "/api/integrations") return send(res, 200, getIntegrationStatus());
     if (req.method === "GET" && url.pathname === "/api/pluton/check") return send(res, 200, validatePlutonGuards());
     if (req.method === "GET" && url.pathname === "/api/tasks") return send(res, 200, state.tasks);

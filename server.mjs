@@ -41,7 +41,7 @@ const server = createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/api/brain-map") return send(res, 200, getBrainMap());
     if (req.method === "GET" && url.pathname === "/api/firm-network") return send(res, 200, getFirmNetworkSummary());
     if (req.method === "GET" && url.pathname === "/api/levels") return send(res, 200, { levels: getAllLevelToolProfiles(), externalToolsEnabled: false });
-    const levelRoute = url.pathname.match(/^\\/api\\/levels\\/(\\d+)$/);
+    const levelRoute = url.pathname.match(/^\/api\/levels\/(\d+)$/);
     if (req.method === "GET" && levelRoute) return send(res, 200, { ...getLevelToolProfile(levelRoute[1]), externalToolsEnabled: false });
     if (req.method === "GET" && url.pathname === "/api/model-catalog") return send(res, 200, { ...getModelCatalogSummary(), models: MODEL_CATALOG });
     const firmRoute = url.pathname.match(/^\/api\/firms\/([^/]+)\/levels\/(\d+)\/firms\/(\d+)$/);

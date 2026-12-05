@@ -1,7 +1,7 @@
+import { getNeuronNetworkSummary, activateNeuronNetwork } from "./neuron-network.mjs";
 /** CETO AI MODE: deterministic local coordinator; no provider/network calls. */
 export const CONFIG = Object.freeze({
-  logicalFirms: 10_000,
-  slotsPerFirm: 50,
+  logicalNeurons: 10_000,
   costCeiling: 0,
   outboundEnabled: false,
   providerCallsEnabled: false,
@@ -23,8 +23,8 @@ export function validatePlutonGuards() {
 }
 export function getStatus(state) {
   return {
-    ok: true, system: CONFIG.finalAuthority, logicalFirms: CONFIG.logicalFirms,
-    slotsPerFirm: CONFIG.slotsPerFirm, plannedModelSlots: CONFIG.logicalFirms * CONFIG.slotsPerFirm,
+    ok: true, system: CONFIG.finalAuthority,
+    logicalNeurons: CONFIG.logicalNeurons, neuronNetwork: getNeuronNetworkSummary(),
     activeExternalAgents: 0, outboundEnabled: CONFIG.outboundEnabled,
     providerCallsEnabled: CONFIG.providerCallsEnabled, costCeiling: CONFIG.costCeiling,
     finalAuthority: CONFIG.finalAuthority,
@@ -34,6 +34,7 @@ export function getStatus(state) {
 export function getIntegrationStatus() {
   return {
     externalCallMade: false,
+    neuronNetwork: getNeuronNetworkSummary(),
     policy: { outboundEnabled: false, providerCallsEnabled: false, costCeiling: 0 },
     components: [
       { name: "CETO AI MODE", status: "local-active", connected: true, finalAuthority: true },
@@ -84,13 +85,16 @@ export function coordinateTask(state, taskId) {
   if (task.finalDecision) throw new Error("A final task cannot enter the pipeline.");
   if (task.findings.length) throw new Error("Task already has findings; continue it manually to avoid duplicates.");
   const codePattern = /\b(code|coding|program|repo|github|bug|test|build|deploy|api)\b|код|програм|репозитори|гитхаб|баг|тест|деплој|сервер/i;
-  const specialistRole = codePattern.test(task.title + " " + task.description) ? "AL Code Agent" : "AL Agent";
+  const neuralSignal = activateNeuronNetwork(task.title + " " + task.description);
+  const codeSignal = neuralSignal.groupScores.code + neuralSignal.groupScores.planning;
+  const analysisSignal = neuralSignal.groupScores.analysis + neuralSignal.groupScores.memory;
+  const specialistRole = codePattern.test(task.title + " " + task.description) || codeSignal > analysisSignal ? "AL Code Agent" : "AL Agent";
   assignTask(state, task.id, specialistRole);
-  addFinding(state, task.id, { text: "Локалниот координатор ја избра улогата според правила за клучни зборови. Ова не е AI анализа и не е надворешен моделски одговор.", evidence: "providerCalls=false" });
+  addFinding(state, task.id, { text: "Единствениот CETO мозок ја обработи задачата преку локалниот симулиран граф од 10.000 неврони и избра подредена улога. Ова е детерминистичка локална симулација, не трениран AI модел.", evidence: JSON.stringify({ providerCalls: false, neuronCount: neuralSignal.activatedNeuronCount, inputHash: neuralSignal.inputHash }) });
   assignTask(state, task.id, "PLUTON CODE");
   addFinding(state, task.id, { text: "PLUTON CODE ја провери локалната политика: надворешните повици се исклучени, буџетот е нула.", evidence: "outbound=false; providerCalls=false; costCeiling=0" });
   record(state, "LOCAL_PIPELINE_COMPLETED", task.id, { specialistRole, externalCallMade: false });
-  return { task, specialistRole, aiModelCalled: false, awaitingCentralDecision: true };
+  return { task, specialistRole, aiModelCalled: false, neuronNetworkUsed: true, activatedNeurons: neuralSignal.activatedNeuronCount, awaitingCentralDecision: true };
 }
 export function deleteTask(state, taskId) {
   const index = state.tasks.findIndex(t => t.id === Number(taskId));

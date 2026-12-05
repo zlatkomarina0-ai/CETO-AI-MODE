@@ -5,13 +5,15 @@ export const BRAIN_MAP = Object.freeze({
   name: "CETO AI MODE",
   authority: "sole-final-decision-maker",
   policyGate: "PLUTON CODE",
-  operatingMode: "local-first",
+  operatingMode: "single-unified-local-brain",
+  logicalNeurons: 10_000,
+  trainedNeuralModel: false,
   externalCalls: false,
   costCeiling: 0,
   layers: [
-    { id: "central", name: "CETO AI MODE", purpose: "Central orchestration, task arbitration, final decision and audit review", status: "implemented-local" },
+    { id: "central", name: "CETO AI MODE", purpose: "One unified 10,000-neuron local graph; orchestration, task arbitration and sole final decision", status: "implemented-local-simulation" },
     { id: "pluton", name: "PLUTON CODE", purpose: "Policy gate, allowlist, zero-cost guard, routing controls and audit", status: "implemented-local" },
-    { id: "core-roles", name: "AL Agent / AL Code Agent", purpose: "Analysis/planning role and coding role; subordinate findings only", status: "logical-roles-only" },
+    { id: "core-roles", name: "AL Agent / AL Code Agent", purpose: "Internal analysis and coding capabilities within the same CETO brain; subordinate findings only", status: "internal-logical-capabilities" },
     { id: "suits", name: "AS PIK / AS TREF / AS KARO / AS HERC", purpose: "Four planned specialist coordination domains", status: "planned" },
     { id: "jokers", name: "JOKER 1 / JOKER 2 / JOKER 3 / JOKER 4", purpose: "Four planned orchestration and project execution domains", status: "planned" },
     { id: "queens", name: "PIKOVA DAMA / TREFOVA DAMA / KARIRANA DAMA / HERCOVA DAMA", purpose: "Planned governance, protection, quality and visual-interface domains", status: "planned" }
@@ -35,6 +37,8 @@ export const BRAIN_MAP = Object.freeze({
     "PLUTON CODE may block a task but cannot become final authority.",
     "Subordinate modules return findings, not final decisions.",
     "No provider or outbound network calls while the policy is disabled.",
+    "The 10,000 neurons are a deterministic local graph simulation, not a trained neural model.",
+    "AS, JOKER and DAMA names are internal planned specialist functions, not separate final authorities.",
     "Planned module counts do not imply active agents or connected services."
   ]
 });

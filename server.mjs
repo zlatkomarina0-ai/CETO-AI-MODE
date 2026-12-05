@@ -38,7 +38,7 @@ const server = createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/api/status") return send(res, 200, getStatus(state));
     if (req.method === "GET" && url.pathname === "/api/brain-map") return send(res, 200, getBrainMap());
     if (req.method === "GET" && url.pathname === "/api/firm-network") return send(res, 200, getFirmNetworkSummary());
-    const firmRoute = url.pathname.match(/^\\/api\\/firms\\/([^/]+)\\/levels\\/(\\d+)\\/firms\\/(\\d+)$/);
+    const firmRoute = url.pathname.match(/^\/api\/firms\/([^/]+)\/levels\/(\d+)\/firms\/(\d+)$/);
     if (req.method === "GET" && firmRoute) return send(res, 200, getFirmRecord(decodeURIComponent(firmRoute[1]), firmRoute[2], firmRoute[3]));
     if (req.method === "GET" && url.pathname === "/api/integrations") return send(res, 200, getIntegrationStatus());
     if (req.method === "GET" && url.pathname === "/api/pluton/check") return send(res, 200, validatePlutonGuards());

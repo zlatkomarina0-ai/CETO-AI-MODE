@@ -24,7 +24,9 @@ CETO defines 10 logical categories, each with 5 levels and 1,000 logical firms p
 
 This registry is generated as metadata and individual firm records on demand; it does not allocate five million model objects or claim provider integrations. A curated model-candidate catalog is now included, and the API can deterministically assign 100 candidate slots to a logical firm with duplicates allowed. These are candidate assignments only: no model is connected or executed, and no hosted API is assumed free. Model licenses, current availability, hardware requirements, and provider prices must be checked before live integration. All external calls stay disabled by default.
 
-API: `GET /api/firm-network`, `GET /api/model-catalog`, `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber`, and `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber/models`.
+The five levels progressively expand tool access and workflow complexity; they do not define agent type. AI Agent and AI Code Agent remain distinct types and can exist at every level. Level 1 is basic, Level 2 standard, Level 3 specialist, Level 4 advanced verification/coordination, and Level 5 cross-level orchestration. All levels remain subordinate to CETO; none can make the final decision. Tool profiles are planned permissions, not proof that every tool is installed. External network calls remain disabled. See `docs/LEVELS-AND-TOOLS.md`.
+
+API: `GET /api/levels`, `GET /api/levels/:levelNumber`, `GET /api/firm-network`, `GET /api/model-catalog`, `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber`, and `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber/models`.
 
 ## Run locally
 Requires Node.js 22 or later.

@@ -18,3 +18,9 @@ The local brain map is exposed at `GET /api/brain-map` and shown in the control 
 - **PIKOVA DAMA, TREFOVA DAMA, KARIRANA DAMA, HERCOVA DAMA**
 
 These are subordinate specialist functions under one CETO brain, not separate brains or final authorities. Their named modules remain planned; CETO retains final authority. PLUTON CODE is the local policy gate.
+
+
+## Firm registry and model slots
+CETO defines 10 categories × 5 levels × 1,000 firms per level = 50,000 logical firms. Each firm has 100 model slots, giving 5,000,000 planned model slots. Duplicate model placements are permitted; repeated slots do not create unique models or additional provider capacity. Every firm has equal weight 0.002, summing to 100 across the 50,000 firms. The two Code AI Agent categories remain separate because both were present in the requested specification.
+
+The registry is generated lazily. It exposes summaries and one firm record on demand rather than materializing five million objects. No external providers are connected, and the zero-cost / no-network policy remains in force.

@@ -16,7 +16,7 @@ A separate, local-first control center for the CETO AI MODE architecture.
 - No paid fallback.
 - A component is only reported as connected after a real integration test.
 
-The planned architecture may describe 10,000 logical firms × 50 planned model slots = 500,000 logical slots. These are **planned slots, not active agents or running models**.
+CETO is one unified local brain with a deterministic graph simulation of **10,000 logical neurons** and approximately 80,000 target directed connections. The neurons are computational units in the graph, not 10,000 separate AI agents and not a trained neural model. AL Agent and AL Code Agent are internal capabilities of this same brain. AS, JOKER and DAMA are subordinate specialist functions, never separate final authorities.
 
 ## Run locally
 Requires Node.js 22 or later.

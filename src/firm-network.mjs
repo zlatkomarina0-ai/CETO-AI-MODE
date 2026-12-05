@@ -1,3 +1,4 @@
+import { getLevelToolProfile } from "./level-tool-profiles.mjs";
 /**
  * CETO AI MODE firm architecture.
  *
@@ -5,7 +6,7 @@
  * It does not instantiate millions of objects or claim live model connections.
  */
 export const FIRMS_PER_LEVEL = 1_000;
-export const LEVELS = Object.freeze(["Level 1", "Level 2", "Level 3", "Level 4", "Level 5+"]);
+export const LEVELS = Object.freeze(["Level 1", "Level 2", "Level 3", "Level 4", "Level 5"]);
 export const MODEL_SLOTS_PER_FIRM = 100;
 export const VOTE_WEIGHT_PER_FIRM = 100 / (10 * LEVELS.length * FIRMS_PER_LEVEL);
 
@@ -53,6 +54,8 @@ export function getFirmNetworkSummary() {
       levels: LEVELS.map((name, index) => ({
         level: name,
         levelNumber: index + 1,
+        toolTier: getLevelToolProfile(index + 1).toolTier,
+        capabilities: getLevelToolProfile(index + 1).capabilities,
         firmCount: FIRMS_PER_LEVEL,
         modelSlots: FIRMS_PER_LEVEL * MODEL_SLOTS_PER_FIRM
       }))
@@ -79,6 +82,7 @@ export function getFirmRecord(categoryId, levelNumber, firmNumber) {
     category: category.name,
     purpose: category.purpose,
     level: LEVELS[level - 1],
+    toolProfile: getLevelToolProfile(level),
     firmNumber: number,
     modelSlotCount: MODEL_SLOTS_PER_FIRM,
     voteWeight: VOTE_WEIGHT_PER_FIRM,

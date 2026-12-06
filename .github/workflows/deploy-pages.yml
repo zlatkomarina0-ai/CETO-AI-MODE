@@ -2,6 +2,8 @@ name: CETO AI MODE validation
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

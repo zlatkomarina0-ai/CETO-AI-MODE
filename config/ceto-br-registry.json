@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0.0",
+  "system": "CETO AL MODE",
+  "isolation": {
+    "independent_from": [
+      "ZLATKO AL MODE"
+    ],
+    "share_runtime_config": false,
+    "share_secrets": false,
+    "share_task_state": false
+  },
+  "allocation_unit": "BR (internal planning unit; not provider credits)",
+  "budget": {
+    "specialist_pool_br": 500,
+    "specialist_slot_count": 50,
+    "br_per_slot": 10,
+    "primary_model": "Muse Spark 1.3",
+    "primary_model_br": 999500,
+    "total_br": 1000000
+  },
+  "arithmetic": {
+    "specialist_pool": "50 × 10 = 500 BR",
+    "total": "500 + 999500 = 1000000 BR"
+  },
+  "entries": [
+    {
+      "slot": 1,
+      "name": "Muse Wonder",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 2,
+      "name": "Muse Spark 1.1",
+      "kind": "model_version",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 3,
+      "name": "Muse Spark 1.2",
+      "kind": "model_version",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 4,
+      "name": "Muse Spark 1.3",
+      "kind": "model_version",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 5,
+      "name": "Muse Ember",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 6,
+      "name": "Muse Image",
+      "kind": "image_model",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 7,
+      "name": "Muse Voice Transcribe",
+      "kind": "speech_transcription",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 8,
+      "name": "Segment Anything Model (SAM)",
+      "kind": "vision_model",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 9,
+      "name": "Muse Glimmer",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 10,
+      "name": "Muse Spark Open",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 11,
+      "name": "Chat + Tools",
+      "kind": "agent_capability",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 12,
+      "name": "Code Agent",
+      "kind": "agent",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 13,
+      "name": "General Agent",
+      "kind": "agent",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 14,
+      "name": "Multi-Agent System",
+      "kind": "orchestration",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 15,
+      "name": "Industrial Robot",
+      "kind": "hardware_category",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 16,
+      "name": "Basic-Sensor Robot",
+      "kind": "hardware_category",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 17,
+      "name": "Humanoid AI-Brain Robot",
+      "kind": "hardware_category",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 18,
+      "name": "Autonomous Vehicles",
+      "kind": "hardware_category",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 19,
+      "name": "Cursor / Anysphere — AI кодирање",
+      "kind": "coding_product",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 20,
+      "name": "Cognition — Devin AI Code Agent",
+      "kind": "coding_agent",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 21,
+      "name": "OpenAI — GPT",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 22,
+      "name": "Anthropic — Claude",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 23,
+      "name": "Google DeepMind — Gemini",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 24,
+      "name": "Meta — Muse / Llama",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 25,
+      "name": "xAI — Grok",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 26,
+      "name": "DeepSeek — DeepSeek",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 27,
+      "name": "Alibaba — Qwen",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 28,
+      "name": "RESERVED — model not supplied",
+      "kind": "reserved_slot",
+      "allocation_br": 10,
+      "status": "reserved_not_configured"
+    },
+    {
+      "slot": 29,
+      "name": "Z.ai — GLM",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 30,
+      "name": "Moonshot AI — Kimi",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 31,
+      "name": "MiniMax — MiniMax",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 32,
+      "name": "ByteDance — Doubao",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 33,
+      "name": "Baidu — ERNIE",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 34,
+      "name": "AI21 Labs — Jamba",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 35,
+      "name": "Cohere — Command",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 36,
+      "name": "NVIDIA — Nemotron",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 37,
+      "name": "Microsoft AI — Phi / Copilot",
+      "kind": "model_family_or_product",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 38,
+      "name": "Amazon — Nova",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 39,
+      "name": "IBM — Granite",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 40,
+      "name": "LG AI Research — EXAONE",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 41,
+      "name": "Tencent — Hunyuan",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 42,
+      "name": "01.AI — Yi",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 43,
+      "name": "Baichuan AI — Baichuan",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 44,
+      "name": "Reka AI — Reka",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 45,
+      "name": "Inflection AI — Pi",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 46,
+      "name": "Aleph Alpha — Pharia",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 47,
+      "name": "Allen Institute for AI — OLMo",
+      "kind": "model_family",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 48,
+      "name": "Reflection AI — AI модели и агенти",
+      "kind": "research_and_agents",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 49,
+      "name": "Thinking Machines Lab — AI модели и системи",
+      "kind": "research_and_systems",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    },
+    {
+      "slot": 50,
+      "name": "Safe Superintelligence — истражување на суперинтелигенција",
+      "kind": "research_category",
+      "allocation_br": 10,
+      "status": "planned_not_connected"
+    }
+  ],
+  "primary_allocation": {
+    "name": "Muse Spark 1.3",
+    "allocation_br": 999500,
+    "role": "primary_coordinator",
+    "status": "planned_not_connected"
+  },
+  "validation": {
+    "expected_specialist_slots": 50,
+    "expected_specialist_pool_br": 500,
+    "expected_total_br": 1000000,
+    "reserved_slot": 28
+  }
+}

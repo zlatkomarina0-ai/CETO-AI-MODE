@@ -28,6 +28,10 @@ The five levels progressively expand tool access and workflow complexity; they d
 
 API: `GET /api/levels`, `GET /api/levels/:levelNumber`, `GET /api/firm-network`, `GET /api/model-catalog`, `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber`, and `GET /api/firms/:categoryId/levels/:level/firms/:firmNumber/models`.
 
+## BR allocation plan
+
+The local control center now exposes `GET /api/ceto-allocation` for the 51-position allocation: 50 support positions total 500 BR, with OpenAI/GPT at 19 BR and Anthropic/Claude at 1 BR; position 51, Muse Spark 1.3, carries 999,500 BR. Each support position has 10 planned model slots. The total is 1,000,000 BR. BR is a logical allocation weight, not money or compute. The exact top-10 selections are still a plan, and all provider calls remain disabled by PLUTON CODE. See `docs/CETO-BR-ALLOCATION.md`.
+
 ## Run locally
 Requires Node.js 22 or later.
 

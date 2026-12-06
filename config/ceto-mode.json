@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "system_name": "CETO AL MODE",
+  "product_mode": "voice_only",
+  "voice": {
+    "enabled": true,
+    "input_enabled": true,
+    "output_enabled": true,
+    "transcription_provider_slot": 7,
+    "require_user_visible_text_chat": false,
+    "allow_internal_transcripts": true
+  },
+  "orchestration": {
+    "primary_model": "Muse Spark 1.3",
+    "primary_allocation_br": 999500,
+    "specialist_pool_br": 500,
+    "specialist_slot_br": 10,
+    "strategy": "route_tasks_to_specialists_by_capability_then_merge_structured_results",
+    "require_tool_result_validation": true,
+    "require_source_and_capability_checks": true,
+    "fallback_on_unavailable_provider": true
+  },
+  "tools": {
+    "enabled": true,
+    "tool_calls_must_be_authorized": true,
+    "validate_arguments": true,
+    "log_outcomes": true
+  },
+  "integrations": {
+    "live_provider_connections": false,
+    "credentials_from_environment_only": true,
+    "never_commit_secrets": true
+  },
+  "isolation": {
+    "independent_from_zlatko_al_mode": true,
+    "share_repository": false,
+    "share_secrets": false,
+    "share_runtime_state": false
+  },
+  "safety": {
+    "do_not_claim_unconnected_models_are_live": true,
+    "do_not_treat_br_as_real_api_credits": true,
+    "confirm_before_external_side_effects": true
+  },
+  "status": "configuration_baseline_only"
+}

@@ -214,10 +214,10 @@
     },
     {
       "slot": 28,
-      "name": "RESERVED — model not supplied",
-      "kind": "reserved_slot",
+      "name": "Muse Spark 1.3",
+      "kind": "model_version",
       "allocation_br": 10,
-      "status": "reserved_not_configured"
+      "status": "planned_not_connected"
     },
     {
       "slot": 29,
@@ -384,6 +384,7 @@
     "expected_specialist_slots": 50,
     "expected_specialist_pool_br": 500,
     "expected_total_br": 1000000,
-    "reserved_slot": 28
+    "reserved_slot": null,
+    "slot_28": "Muse Spark 1.3"
   }
 }

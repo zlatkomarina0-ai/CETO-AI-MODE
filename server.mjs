@@ -8,6 +8,7 @@ import { getBrainMap } from "./src/brain-map.mjs";
 import { getFirmNetworkSummary, getFirmRecord } from "./src/firm-network.mjs";
 import { getAllLevelToolProfiles, getLevelToolProfile } from "./src/level-tool-profiles.mjs";
 import { getModelCatalogSummary, MODEL_CATALOG, selectModelSlotsForFirm } from "./src/model-catalog.mjs";
+import { getCetoAllocation } from "./src/ceto-allocation.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(root, "data");
@@ -44,6 +45,7 @@ const server = createServer(async (req, res) => {
     const levelRoute = url.pathname.match(/^\/api\/levels\/(\d+)$/);
     if (req.method === "GET" && levelRoute) return send(res, 200, { ...getLevelToolProfile(levelRoute[1]), externalToolsEnabled: false });
     if (req.method === "GET" && url.pathname === "/api/model-catalog") return send(res, 200, { ...getModelCatalogSummary(), models: MODEL_CATALOG });
+    if (req.method === "GET" && url.pathname === "/api/ceto-allocation") return send(res, 200, getCetoAllocation());
     const firmRoute = url.pathname.match(/^\/api\/firms\/([^/]+)\/levels\/(\d+)\/firms\/(\d+)$/);
     if (req.method === "GET" && firmRoute) return send(res, 200, getFirmRecord(decodeURIComponent(firmRoute[1]), firmRoute[2], firmRoute[3]));
     const firmModelsRoute = url.pathname.match(/^\/api\/firms\/([^/]+)\/levels\/(\d+)\/firms\/(\d+)\/models$/);
